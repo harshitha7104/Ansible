@@ -1,5 +1,15 @@
-- name: Copy WAR file to Tomcat
+---
+- name: Deploy to Tomcat
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Copy WAR file to Tomcat
       copy:
-        # Use a relative path instead of the full /var/snap/... path
         src: "target/Ansible.war"
         dest: "/opt/tomcat/webapps/Ansible.war"
+
+    - name: Restart Tomcat
+      shell: |
+        /opt/tomcat/bin/shutdown.sh || true
+        /opt/tomcat/bin/startup.sh
